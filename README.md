@@ -122,6 +122,16 @@ This command:
 
 ## 🔨 Building the APK
 
+**⚡ Important: JavaScript Bundling is Automatic**
+
+When you run `./gradlew assembleDebug` or `./gradlew assembleRelease`, gradle automatically:
+1. Bundles all JavaScript code using `npx expo export:embed`
+2. Compiles TypeScript to JavaScript
+3. Includes all dependencies and assets
+4. Embeds everything into the APK
+
+**You do NOT need to run `npx expo export` separately!** The build process handles it.
+
 ### Option 1: Build Unsigned Debug APK (Quick Testing)
 
 This is the fastest way to get an APK for testing on your devices:
@@ -133,13 +143,18 @@ cd android
 
 **Output Location**: `android/app/build/outputs/apk/debug/app-debug.apk`
 
+**What happens during build:**
+- ✅ JavaScript bundle created automatically
+- ✅ All assets compiled and included
+- ✅ APK contains everything needed to run offline
+
 **Installation**:
 ```bash
 # Install via ADB (USB debugging must be enabled on your Android device)
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-### Option 2: Build Unsigned Release APK
+### Option 2: Build Unsigned Release APK (Production)
 
 For a smaller, optimized APK without signing:
 
@@ -147,6 +162,13 @@ For a smaller, optimized APK without signing:
 cd android
 ./gradlew assembleRelease
 ```
+
+**What happens during release build:**
+- ✅ JavaScript minified and optimized
+- ✅ Hermes bytecode compilation (faster startup)
+- ✅ Assets optimized
+- ✅ APK size reduced (~30-50 MB)
+
 
 **Output Location**: `android/app/build/outputs/apk/release/app-release-unsigned.apk`
 
