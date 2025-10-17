@@ -1,5 +1,17 @@
 # Quick Build Guide - Local APK Generation
 
+## ⚡ Key Point: JavaScript Bundling is AUTOMATIC
+
+**You do NOT need to run `npx expo export` manually!**
+
+When you run `./gradlew assembleRelease`, gradle automatically:
+- ✅ Bundles JavaScript using `expo export:embed`
+- ✅ Compiles with Hermes bytecode
+- ✅ Embeds all assets into APK
+- ✅ Creates standalone offline APK
+
+**The APK will contain EVERYTHING needed to run offline.**
+
 ## Prerequisites Check
 
 Before building, verify you have:
